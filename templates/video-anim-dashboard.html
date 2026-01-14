@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1920px;
+      background: #0a0a0a;
+      font-family: 'Inter', sans-serif;
+      color: white;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bg-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: #6366f1;
+      border-radius: 50%;
+      filter: blur(150px);
+      opacity: 0.15;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px;
+      text-align: center;
+    }
+
+    /* ANIMAZIONE DASHBOARD */
+    .dashboard-scene {
+      position: relative;
+      width: 450px;
+      height: 320px;
+      margin-bottom: 50px;
+      background: #111;
+      border: 1px solid #262626;
+      border-radius: 20px;
+      padding: 24px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: slideUpDash 0.8s ease 0.3s forwards;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .dash-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #737373;
+    }
+
+    .dash-live {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: #10b981;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      animation: blink 1s ease infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* Grafico a barre animato */
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      height: 140px;
+      margin-bottom: 20px;
+      padding: 0 10px;
+    }
+
+    .bar-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bar {
+      width: 36px;
+      background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
+      border-radius: 6px 6px 0 0;
+      height: 0;
+    }
+
+    .bar-1 { animation: growBar 1s ease 0.8s forwards; --height: 80px; }
+    .bar-2 { animation: growBar 1s ease 1s forwards; --height: 120px; }
+    .bar-3 { animation: growBar 1s ease 1.2s forwards; --height: 60px; }
+    .bar-4 { animation: growBar 1s ease 1.4s forwards; --height: 100px; }
+    .bar-5 { animation: growBar 1s ease 1.6s forwards; --height: 140px; }
+
+    @keyframes growBar {
+      to { height: var(--height); }
+    }
+
+    .bar-label {
+      font-size: 0.7rem;
+      color: #525252;
+    }
+
+    /* KPI Cards */
+    .kpi-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .kpi-card {
+      flex: 1;
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .kpi-card:nth-child(1) { animation: slideUpKpi 0.5s ease 2s forwards; }
+    .kpi-card:nth-child(2) { animation: slideUpKpi 0.5s ease 2.2s forwards; }
+    .kpi-card:nth-child(3) { animation: slideUpKpi 0.5s ease 2.4s forwards; }
+
+    @keyframes slideUpKpi {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .kpi-label {
+      font-size: 0.65rem;
+      color: #737373;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .kpi-change {
+      font-size: 0.65rem;
+      color: #10b981;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .kpi-change svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* Numero che conta */
+    .counter-value {
+      display: inline-block;
+    }
+
+    .counter-value::after {
+      content: '0';
+      animation: countUp 2s ease 2.2s forwards;
+    }
+
+    @keyframes countUp {
+      0% { content: '0'; }
+      10% { content: '2.4k'; }
+      20% { content: '5.1k'; }
+      30% { content: '8.7k'; }
+      40% { content: '12.3k'; }
+      50% { content: '15.8k'; }
+      60% { content: '19.2k'; }
+      70% { content: '22.6k'; }
+      80% { content: '24.1k'; }
+      90% { content: '24.8k'; }
+      100% { content: '24.8k'; }
+    }
+
+    /* Floating notification */
+    .float-notif {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      background: #10b981;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: scale(0) rotate(-10deg);
+      animation: popNotif 0.5s ease 2.8s forwards;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    }
+
+    @keyframes popNotif {
+      0% { opacity: 0; transform: scale(0) rotate(-10deg); }
+      50% { transform: scale(1.1) rotate(-10deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-10deg); }
+    }
+
+    @keyframes slideUpDash {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Testo */
+    .badge {
+      display: inline-block;
+      padding: 12px 28px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.5);
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #6366f1;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeIn 0.6s ease 3s forwards;
+    }
+
+    .title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: slideUp 0.8s ease 3.2s forwards;
+    }
+
+    .subtitle {
+      font-size: 1.8rem;
+      color: #818cf8;
+      margin-bottom: 50px;
+      opacity: 0;
+      animation: slideUp 0.8s ease 3.4s forwards;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 50px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.3rem;
+      color: #d4d4d4;
+      opacity: 0;
+    }
+
+    .feature:nth-child(1) { animation: slideIn 0.5s ease 3.6s forwards; }
+    .feature:nth-child(2) { animation: slideIn 0.5s ease 3.8s forwards; }
+    .feature:nth-child(3) { animation: slideIn 0.5s ease 4s forwards; }
+
+    .feature-icon {
+      width: 28px;
+      height: 28px;
+      background: #6366f1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 40px;
+      background: #6366f1;
+      border-radius: 14px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      opacity: 0;
+      animation: fadeIn 0.6s ease 4.2s forwards, pulse-cta 2s ease 4.8s infinite;
+    }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes pulse-cta {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .logo {
+      position: absolute;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      animation: fadeIn 0.8s ease 0.2s forwards;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .logo-text {
+      font-size: 3rem;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -1px;
+    }
+
+    .logo-dot {
+      width: 14px;
+      height: 14px;
+      background: #6366f1;
+      border-radius: 50%;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <div class="logo">
+    <span class="logo-text">BI</span>
+    <span class="logo-dot"></span>
+    <span class="logo-text">Gen</span>
+  </div>
+
+  <div class="container">
+    <!-- Animazione Dashboard -->
+    <div class="dashboard-scene">
+      <div class="float-notif">+18% vs mese scorso</div>
+
+      <div class="dash-header">
+        <span class="dash-title">Revenue Overview</span>
+        <span class="dash-live"><span class="live-dot"></span> Live</span>
+      </div>
+
+      <div class="chart-bars">
+        <div class="bar-group">
+          <div class="bar bar-1"></div>
+          <span class="bar-label">Lun</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar bar-2"></div>
+          <span class="bar-label">Mar</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar bar-3"></div>
+          <span class="bar-label">Mer</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar bar-4"></div>
+          <span class="bar-label">Gio</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar bar-5"></div>
+          <span class="bar-label">Ven</span>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Visite</div>
+          <div class="kpi-value">24.8k</div>
+          <div class="kpi-change">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+            +12%
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Conversioni</div>
+          <div class="kpi-value">3.2%</div>
+          <div class="kpi-change">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+            +8%
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Revenue</div>
+          <div class="kpi-value">€12.4k</div>
+          <div class="kpi-change">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+            +18%
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="badge">{{badge}}</div>
+    <h1 class="title">{{title}}</h1>
+    <p class="subtitle">{{priceText}}</p>
+
+    <div class="features">
+      <div class="feature">
+        <span class="feature-icon">✓</span>
+        <span>{{feature1}}</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">✓</span>
+        <span>{{feature2}}</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">✓</span>
+        <span>{{feature3}}</span>
+      </div>
+    </div>
+
+    <div class="cta">{{cta}} →</div>
+  </div>
+</body>
+</html>

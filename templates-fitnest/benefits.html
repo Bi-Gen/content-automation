@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1080px;
+      height: 1080px;
+      background: #111827;
+      font-family: "Inter", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 96px;
+      position: relative;
+    }
+    .title {
+      color: #FFFFFF;
+      font-size: 44px;
+      font-family: "Poppins", sans-serif;
+      font-weight: 600;
+      margin-bottom: 60px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .title-bar {
+      width: 60px;
+      height: 4px;
+      background: #10b981;
+      border-radius: 2px;
+    }
+    .benefits {
+      list-style: none;
+    }
+    .benefits li {
+      color: #FFFFFF;
+      font-size: 40px;
+      font-weight: 600;
+      padding: 36px 0;
+      padding-left: 60px;
+      position: relative;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .benefits li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      font-size: 36px;
+      color: #10b981;
+    }
+    .logo {
+      position: absolute;
+      bottom: 60px;
+      right: 60px;
+      color: #10b981;
+      font-size: 24px;
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="title"><span class="title-bar"></span>I risultati</div>
+  <ul class="benefits">
+    <li>{{benefit1}}</li>
+    <li>{{benefit2}}</li>
+    <li>{{benefit3}}</li>
+  </ul>
+  <div class="logo">fitnest.it</div>
+</body>
+</html>

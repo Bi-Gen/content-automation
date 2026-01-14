@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BI.Gen Carousel Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Inter", sans-serif;
+      background: #0A0A0A;
+      color: #FFFFFF;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    .container { max-width: 600px; width: 100%; }
+    .logo {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .logo .dot { color: #6366F1; }
+    .subtitle {
+      text-align: center;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 50px;
+      font-size: 18px;
+    }
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    .card h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 8px;
+    }
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-family: "Inter", sans-serif;
+      margin-bottom: 16px;
+      min-height: 100px;
+      resize: vertical;
+    }
+    textarea:focus { outline: none; border-color: #6366F1; }
+    .btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+      border: none;
+      border-radius: 12px;
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 600;
+      font-family: "Space Grotesk", sans-serif;
+      cursor: pointer;
+      box-shadow: 0 10px 40px rgba(99, 102, 241, 0.3);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .status {
+      text-align: center;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+      display: none;
+    }
+    .status.loading {
+      display: block;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+    .status.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #22C55E;
+    }
+    .status.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #EF4444;
+    }
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #6366F1;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      color: rgba(255,255,255,0.4);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">BI<span class="dot">.</span>Gen</div>
+    <div class="subtitle">Carousel Generator</div>
+    <div class="card">
+      <h2>🚀 Genera Carosello</h2>
+      <label for="theme">Tema del carosello</label>
+      <textarea id="theme" placeholder="Es: Come l AI può aiutare le PMI a risparmiare tempo"></textarea>
+      <button class="btn" onclick="generateCarousel()">Genera Carosello</button>
+      <div id="status" class="status"></div>
+    </div>
+    <div class="footer">Il carosello verra inviato su Telegram</div>
+  </div>
+  <script>
+    async function generateCarousel() {
+      const theme = document.getElementById("theme").value.trim();
+      const status = document.getElementById("status");
+      const btn = document.querySelector(".btn");
+      if (!theme) {
+        status.className = "status error";
+        status.textContent = "Inserisci un tema per il carosello";
+        return;
+      }
+      btn.disabled = true;
+      status.className = "status loading";
+      status.innerHTML = "<span class=\"spinner\"></span> Generazione in corso... (30-60 secondi)";
+      try {
+        const response = await fetch("/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ theme })
+        });
+        const data = await response.json();
+        if (data.success) {
+          status.className = "status success";
+          status.textContent = "✅ Carosello generato e inviato su Telegram!";
+          document.getElementById("theme").value = "";
+        } else {
+          throw new Error(data.error || "Errore sconosciuto");
+        }
+      } catch (error) {
+        status.className = "status error";
+        status.textContent = "❌ Errore: " + error.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

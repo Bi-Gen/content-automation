@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1080px;
+      height: 1080px;
+      background: #0A0A0A;
+      font-family: "Space Grotesk", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 100px;
+      position: relative;
+    }
+
+    /* Subtle lines */
+    .line {
+      position: absolute;
+      background: #1a1a1a;
+    }
+    .line-top { top: 60px; left: 60px; right: 60px; height: 1px; }
+    .line-bottom { bottom: 60px; left: 60px; right: 60px; height: 1px; }
+    .line-left { left: 60px; top: 60px; bottom: 60px; width: 1px; }
+    .line-right { right: 60px; top: 60px; bottom: 60px; width: 1px; }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* Logo */
+    .brand-logo {
+      font-size: 36px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 60px;
+    }
+    .brand-logo .dot { color: #6366F1; }
+
+    /* Badge */
+    .badge {
+      color: #6366F1;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    /* Title */
+    .title {
+      color: #FFFFFF;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      max-width: 750px;
+    }
+
+    /* Subtitle/Price */
+    .subtitle {
+      color: #6366F1;
+      font-size: 32px;
+      font-weight: 500;
+      margin-bottom: 50px;
+    }
+
+    /* Features - minimal dashes */
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 50px;
+    }
+    .feature {
+      color: #909090;
+      font-size: 20px;
+      font-family: "Inter", sans-serif;
+    }
+    .feature::before {
+      content: "—";
+      margin-right: 12px;
+      color: #6366F1;
+    }
+
+    /* CTA */
+    .cta {
+      color: #FFFFFF;
+      font-size: 22px;
+      font-weight: 600;
+      padding: 18px 45px;
+      border: 2px solid #6366F1;
+      border-radius: 8px;
+    }
+    .cta-sub {
+      margin-top: 15px;
+      color: #606060;
+      font-size: 16px;
+    }
+    .cta-sub span { color: #6366F1; }
+  </style>
+</head>
+<body>
+  <div class="line line-top"></div>
+  <div class="line line-bottom"></div>
+  <div class="line line-left"></div>
+  <div class="line line-right"></div>
+
+  <div class="content">
+    <div class="brand-logo">BI<span class="dot">.</span>Gen</div>
+    <div class="badge">{{badge}}</div>
+    <div class="title">{{title}}</div>
+    <div class="subtitle">{{priceText}}</div>
+    <div class="features">
+      <div class="feature">{{feature1}}</div>
+      <div class="feature">{{feature2}}</div>
+      <div class="feature">{{feature3}}</div>
+    </div>
+    <div class="cta">{{cta}}</div>
+    <div class="cta-sub">oppure <span>link in bio</span></div>
+  </div>
+</body>
+</html>

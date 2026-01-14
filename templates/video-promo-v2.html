@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1080px;
+      height: 1920px;
+      background: #0A0A0A;
+      font-family: "Space Grotesk", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated gradient background */
+    .animated-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0A0A0A 0%, #12121a 50%, #0A0A0A 100%);
+      animation: bgPulse 4s ease-in-out infinite;
+    }
+    @keyframes bgPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    /* Floating particles */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #6366F1;
+      border-radius: 50%;
+      opacity: 0;
+      animation: floatUp 3s ease-in-out infinite;
+    }
+    .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .particle:nth-child(2) { left: 20%; animation-delay: 0.5s; }
+    .particle:nth-child(3) { left: 35%; animation-delay: 1s; }
+    .particle:nth-child(4) { left: 50%; animation-delay: 0.3s; }
+    .particle:nth-child(5) { left: 65%; animation-delay: 0.8s; }
+    .particle:nth-child(6) { left: 80%; animation-delay: 0.2s; }
+    .particle:nth-child(7) { left: 90%; animation-delay: 0.7s; }
+    .particle:nth-child(8) { left: 5%; animation-delay: 1.2s; }
+    .particle:nth-child(9) { left: 75%; animation-delay: 0.4s; }
+    .particle:nth-child(10) { left: 45%; animation-delay: 0.9s; }
+    @keyframes floatUp {
+      0% { bottom: -10px; opacity: 0; transform: scale(0.5); }
+      20% { opacity: 0.8; }
+      80% { opacity: 0.6; }
+      100% { bottom: 100%; opacity: 0; transform: scale(1.2); }
+    }
+
+    /* Geometric background */
+    .geo-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .geo-shape {
+      position: absolute;
+      border: 3px solid #6366F1;
+      opacity: 0;
+      animation: shapeIn 1s ease forwards;
+    }
+    .geo-shape.filled { background: rgba(99, 102, 241, 0.08); }
+    .geo-shape.circle { border-radius: 50%; }
+    .geo-shape.s1 { width: 500px; height: 500px; top: -150px; right: -120px; animation-delay: 0.2s; }
+    .geo-shape.s2 { width: 350px; height: 350px; bottom: 200px; left: -100px; border-radius: 50%; animation-delay: 0.4s; }
+    .geo-shape.s3 { width: 200px; height: 200px; top: 25%; left: -50px; transform: rotate(45deg); animation-delay: 0.6s; }
+    .geo-shape.s4 { width: 280px; height: 280px; bottom: 15%; right: -80px; border-radius: 50%; animation-delay: 0.8s; }
+    @keyframes shapeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 0.35; transform: scale(1); }
+    }
+
+    .gradient-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 50% 40%, rgba(99, 102, 241, 0.2) 0%, transparent 60%);
+      animation: glowPulse 2s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* Logo BI.Gen - PIU GRANDE */
+    .brand-logo {
+      font-size: 72px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 60px;
+      opacity: 0;
+      animation: logoIn 1s ease forwards;
+      animation-delay: 0.1s;
+      text-shadow: 0 0 40px rgba(99, 102, 241, 0.5);
+    }
+    .brand-logo .dot {
+      color: #6366F1;
+      animation: dotPulse 1.5s ease-in-out infinite;
+      animation-delay: 1.5s;
+      display: inline-block;
+    }
+    @keyframes logoIn {
+      0% { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+      50% { transform: scale(1.1) rotate(5deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); text-shadow: 0 0 20px #6366F1; }
+    }
+
+    /* Badge */
+    .badge {
+      background: rgba(99, 102, 241, 0.15);
+      border: 2px solid rgba(99, 102, 241, 0.4);
+      color: #6366F1;
+      font-size: 24px;
+      font-weight: 600;
+      padding: 14px 35px;
+      border-radius: 50px;
+      margin-bottom: 40px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: badgeIn 0.6s ease forwards;
+      animation-delay: 0.8s;
+    }
+    @keyframes badgeIn {
+      0% { opacity: 0; transform: translateY(20px) scale(0.9); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Titolo */
+    .service-title {
+      color: #FFFFFF;
+      font-size: 68px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 50px;
+      text-shadow: 0 0 50px rgba(99, 102, 241, 0.4);
+      letter-spacing: -1px;
+      max-width: 900px;
+      opacity: 0;
+      animation: titleIn 0.8s ease forwards;
+      animation-delay: 1.2s;
+    }
+    @keyframes titleIn {
+      0% { opacity: 0; transform: translateY(40px); filter: blur(10px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    /* Prezzo */
+    .price-container {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      margin-bottom: 60px;
+      opacity: 0;
+      animation: priceIn 0.6s ease forwards;
+      animation-delay: 1.6s;
+    }
+    @keyframes priceIn {
+      0% { opacity: 0; transform: scale(0.5); }
+      70% { transform: scale(1.1); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .price-from {
+      color: #A0A0A0;
+      font-size: 32px;
+      font-weight: 500;
+      margin-right: 20px;
+    }
+    .price {
+      color: #6366F1;
+      font-size: 140px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -3px;
+      animation: pricePulse 1s ease-in-out infinite;
+      animation-delay: 3.2s;
+    }
+    @keyframes pricePulse {
+      0%, 100% { text-shadow: 0 0 60px rgba(99, 102, 241, 0.6); }
+      50% { text-shadow: 0 0 100px rgba(99, 102, 241, 0.9), 0 0 150px rgba(99, 102, 241, 0.4); }
+    }
+    .price-currency {
+      color: #6366F1;
+      font-size: 60px;
+      font-weight: 600;
+      margin-left: 5px;
+      align-self: flex-start;
+      margin-top: 20px;
+    }
+
+    /* Features */
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 70px;
+    }
+    .feature {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      color: #E0E0E0;
+      font-size: 32px;
+      font-family: "Inter", sans-serif;
+      font-weight: 500;
+      opacity: 0;
+    }
+    .feature:nth-child(1) { animation: featureIn 0.5s ease forwards; animation-delay: 2s; }
+    .feature:nth-child(2) { animation: featureIn 0.5s ease forwards; animation-delay: 2.3s; }
+    .feature:nth-child(3) { animation: featureIn 0.5s ease forwards; animation-delay: 2.6s; }
+    @keyframes featureIn {
+      0% { opacity: 0; transform: translateX(-50px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .feature-icon {
+      color: #22C55E;
+      font-size: 32px;
+      animation: checkBounce 0.5s ease forwards;
+    }
+    @keyframes checkBounce {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+
+    /* CTA */
+    .cta-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      opacity: 0;
+      animation: ctaIn 0.6s ease forwards;
+      animation-delay: 3s;
+    }
+    @keyframes ctaIn {
+      0% { opacity: 0; transform: translateY(30px) scale(0.9); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .cta-button {
+      background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+      color: #FFFFFF;
+      font-size: 34px;
+      font-weight: 700;
+      padding: 28px 60px;
+      border-radius: 16px;
+      box-shadow: 0 15px 50px rgba(99, 102, 241, 0.5);
+      letter-spacing: 1px;
+      animation: buttonGlow 2s ease-in-out infinite;
+      animation-delay: 3.5s;
+    }
+    @keyframes buttonGlow {
+      0%, 100% { box-shadow: 0 15px 50px rgba(99, 102, 241, 0.5); }
+      50% { box-shadow: 0 20px 70px rgba(99, 102, 241, 0.8), 0 0 30px rgba(139, 92, 246, 0.4); }
+    }
+    .cta-sub {
+      color: #A0A0A0;
+      font-size: 26px;
+      font-family: "Inter", sans-serif;
+    }
+    .cta-sub span {
+      color: #6366F1;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="animated-bg"></div>
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+  <div class="geo-bg">
+    <div class="geo-shape filled s1"></div>
+    <div class="geo-shape circle s2"></div>
+    <div class="geo-shape filled s3"></div>
+    <div class="geo-shape circle s4"></div>
+  </div>
+  <div class="gradient-overlay"></div>
+  <div class="content">
+    <div class="brand-logo">BI<span class="dot">.</span>Gen</div>
+    <div class="badge">NUOVO SERVIZIO</div>
+    <div class="service-title">Sito Web Professionale</div>
+    <div class="price-container">
+      <span class="price-from">a partire da</span>
+      <span class="price" id="price">0</span>
+      <span class="price-currency">€</span>
+    </div>
+    <div class="features">
+      <div class="feature"><span class="feature-icon">✓</span> 3 pagine incluse</div>
+      <div class="feature"><span class="feature-icon">✓</span> Design moderno e responsive</div>
+      <div class="feature"><span class="feature-icon">✓</span> Ottimizzazione SEO base</div>
+    </div>
+    <div class="cta-container">
+      <div class="cta-button">Scrivimi in DM</div>
+      <div class="cta-sub">oppure <span>link in bio</span></div>
+    </div>
+  </div>
+
+  <script>
+    setTimeout(() => {
+      const priceEl = document.getElementById('price');
+      const target = 349;
+      const duration = 1200;
+      const start = performance.now();
+
+      function animate(currentTime) {
+        const elapsed = currentTime - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 4);
+        const current = Math.floor(easeOut * target);
+        priceEl.textContent = current;
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          priceEl.textContent = target;
+        }
+      }
+      requestAnimationFrame(animate);
+    }, 1600);
+  </script>
+</body>
+</html>

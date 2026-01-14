@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1080px;
+      height: 1080px;
+      background: linear-gradient(135deg, #0A0A0A 0%, #1a1a2e 50%, #0A0A0A 100%);
+      font-family: "Space Grotesk", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Gradient orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+    }
+    .orb-1 {
+      width: 500px;
+      height: 500px;
+      background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+      top: -150px;
+      right: -150px;
+      opacity: 0.3;
+    }
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+      bottom: -100px;
+      left: -100px;
+      opacity: 0.25;
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* Logo */
+    .brand-logo {
+      font-size: 48px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 50px;
+    }
+    .brand-logo .dot { color: #6366F1; }
+
+    /* Badge */
+    .badge {
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #A78BFA;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 10px 25px;
+      border-radius: 30px;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Title */
+    .title {
+      color: #FFFFFF;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 25px;
+      max-width: 800px;
+    }
+
+    /* Subtitle/Price */
+    .subtitle {
+      background: linear-gradient(135deg, #6366F1 0%, #A78BFA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 36px;
+      font-weight: 600;
+      margin-bottom: 40px;
+    }
+
+    /* Features */
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 50px;
+    }
+    .feature {
+      color: #D0D0D0;
+      font-size: 22px;
+      font-family: "Inter", sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .feature-icon {
+      color: #22C55E;
+      font-size: 22px;
+    }
+
+    /* CTA */
+    .cta-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .cta {
+      background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+      color: #FFFFFF;
+      font-size: 24px;
+      font-weight: 600;
+      padding: 18px 45px;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(99, 102, 241, 0.4);
+    }
+    .cta-sub {
+      color: #808080;
+      font-size: 18px;
+    }
+    .cta-sub span { color: #6366F1; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="content">
+    <div class="brand-logo">BI<span class="dot">.</span>Gen</div>
+    <div class="badge">{{badge}}</div>
+    <div class="title">{{title}}</div>
+    <div class="subtitle">{{priceText}}</div>
+    <div class="features">
+      <div class="feature"><span class="feature-icon">✓</span> {{feature1}}</div>
+      <div class="feature"><span class="feature-icon">✓</span> {{feature2}}</div>
+      <div class="feature"><span class="feature-icon">✓</span> {{feature3}}</div>
+    </div>
+    <div class="cta-container">
+      <div class="cta">{{cta}}</div>
+      <div class="cta-sub">oppure <span>link in bio</span></div>
+    </div>
+  </div>
+</body>
+</html>

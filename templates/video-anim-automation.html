@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1920px;
+      background: #0a0a0a;
+      font-family: 'Inter', sans-serif;
+      color: white;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bg-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: #6366f1;
+      border-radius: 50%;
+      filter: blur(150px);
+      opacity: 0.15;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px;
+      text-align: center;
+    }
+
+    /* ANIMAZIONE AUTOMAZIONE - Workflow con nodi che si connettono */
+    .workflow-scene {
+      position: relative;
+      width: 400px;
+      height: 280px;
+      margin-bottom: 50px;
+    }
+
+    /* Nodi del workflow */
+    .node {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background: #1f2937;
+      border: 2px solid #374151;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0);
+    }
+
+    .node svg {
+      width: 36px;
+      height: 36px;
+      stroke: #6366f1;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .node-1 { top: 0; left: 50%; transform: translateX(-50%) scale(0); animation: popNode 0.5s ease 0.3s forwards; }
+    .node-2 { top: 100px; left: 20px; animation: popNode 0.5s ease 0.8s forwards; }
+    .node-3 { top: 100px; right: 20px; animation: popNode 0.5s ease 1.1s forwards; }
+    .node-4 { bottom: 0; left: 50%; transform: translateX(-50%) scale(0); animation: popNode 0.5s ease 1.5s forwards; }
+
+    /* Linee di connessione animate */
+    .connection {
+      position: absolute;
+      background: #6366f1;
+      opacity: 0;
+    }
+
+    .conn-1 {
+      width: 3px;
+      height: 0;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: growDown 0.4s ease 0.6s forwards;
+    }
+
+    .conn-2 {
+      width: 0;
+      height: 3px;
+      top: 140px;
+      left: calc(50% - 60px);
+      animation: growLeft 0.3s ease 1s forwards;
+    }
+
+    .conn-3 {
+      width: 0;
+      height: 3px;
+      top: 140px;
+      right: calc(50% - 60px);
+      animation: growRight 0.3s ease 1.3s forwards;
+    }
+
+    .conn-4-left {
+      width: 3px;
+      height: 0;
+      top: 180px;
+      left: 60px;
+      animation: growDown2 0.3s ease 1.6s forwards;
+    }
+
+    .conn-4-right {
+      width: 3px;
+      height: 0;
+      top: 180px;
+      right: 60px;
+      animation: growDown2 0.3s ease 1.6s forwards;
+    }
+
+    /* Ingranaggio rotante centrale */
+    .gear-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      animation: fadeIn 0.5s ease 2s forwards;
+    }
+
+    .gear {
+      width: 60px;
+      height: 60px;
+      animation: rotate 3s linear infinite;
+    }
+
+    .gear svg {
+      width: 100%;
+      height: 100%;
+      fill: #6366f1;
+    }
+
+    /* Particelle di dati che fluiscono */
+    .data-particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #818cf8;
+      border-radius: 50%;
+      opacity: 0;
+    }
+
+    .particle-1 { animation: flowDown 1s ease 2.5s infinite; top: 85px; left: 50%; }
+    .particle-2 { animation: flowDown 1s ease 2.8s infinite; top: 85px; left: 50%; }
+    .particle-3 { animation: flowDown 1s ease 3.1s infinite; top: 85px; left: 50%; }
+
+    @keyframes popNode {
+      0% { opacity: 0; transform: scale(0); }
+      50% { transform: scale(1.1); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes popNode:nth-child(1), @keyframes popNode:nth-child(4) {
+      0% { opacity: 0; transform: translateX(-50%) scale(0); }
+      50% { transform: translateX(-50%) scale(1.1); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1); }
+    }
+
+    @keyframes growDown {
+      to { height: 60px; opacity: 1; }
+    }
+
+    @keyframes growDown2 {
+      to { height: 40px; opacity: 1; }
+    }
+
+    @keyframes growLeft {
+      to { width: 80px; opacity: 1; transform: translateX(-100%); }
+    }
+
+    @keyframes growRight {
+      to { width: 80px; opacity: 1; }
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes flowDown {
+      0% { opacity: 0; transform: translateY(0); }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(100px); }
+    }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    /* Pulse sui nodi attivi */
+    .node.active::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border: 2px solid #6366f1;
+      border-radius: 20px;
+      animation: pulseRing 1.5s ease infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
+
+    .node-1.active { animation: popNode 0.5s ease 0.3s forwards; }
+    .node-4.active { animation: popNode 0.5s ease 1.5s forwards; }
+
+    /* Testo */
+    .badge {
+      display: inline-block;
+      padding: 12px 28px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.5);
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #6366f1;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeIn 0.6s ease 2.5s forwards;
+    }
+
+    .title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: slideUp 0.8s ease 2.7s forwards;
+    }
+
+    .subtitle {
+      font-size: 1.8rem;
+      color: #818cf8;
+      margin-bottom: 50px;
+      opacity: 0;
+      animation: slideUp 0.8s ease 2.9s forwards;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 50px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.3rem;
+      color: #d4d4d4;
+      opacity: 0;
+    }
+
+    .feature:nth-child(1) { animation: slideIn 0.5s ease 3.1s forwards; }
+    .feature:nth-child(2) { animation: slideIn 0.5s ease 3.3s forwards; }
+    .feature:nth-child(3) { animation: slideIn 0.5s ease 3.5s forwards; }
+
+    .feature-icon {
+      width: 28px;
+      height: 28px;
+      background: #6366f1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 40px;
+      background: #6366f1;
+      border-radius: 14px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      opacity: 0;
+      animation: fadeIn 0.6s ease 3.7s forwards, pulse-cta 2s ease 4.3s infinite;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes pulse-cta {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .logo {
+      position: absolute;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      animation: fadeIn 0.8s ease 0.2s forwards;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .logo-text {
+      font-size: 3rem;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -1px;
+    }
+
+    .logo-dot {
+      width: 14px;
+      height: 14px;
+      background: #6366f1;
+      border-radius: 50%;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <div class="logo">
+    <span class="logo-text">BI</span>
+    <span class="logo-dot"></span>
+    <span class="logo-text">Gen</span>
+  </div>
+
+  <div class="container">
+    <!-- Animazione Workflow -->
+    <div class="workflow-scene">
+      <!-- Nodi -->
+      <div class="node node-1 active">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+      </div>
+      <div class="node node-2">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </div>
+      <div class="node node-3">
+        <svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/><path d="M9 14v2M15 14v2"/></svg>
+      </div>
+      <div class="node node-4 active">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+
+      <!-- Connessioni -->
+      <div class="connection conn-1"></div>
+      <div class="connection conn-2"></div>
+      <div class="connection conn-3"></div>
+      <div class="connection conn-4-left"></div>
+      <div class="connection conn-4-right"></div>
+
+      <!-- Particelle dati -->
+      <div class="data-particle particle-1"></div>
+      <div class="data-particle particle-2"></div>
+      <div class="data-particle particle-3"></div>
+
+      <!-- Ingranaggio centrale -->
+      <div class="gear-container">
+        <div class="gear">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="badge">{{badge}}</div>
+    <h1 class="title">{{title}}</h1>
+    <p class="subtitle">{{priceText}}</p>
+
+    <div class="features">
+      <div class="feature">
+        <span class="feature-icon">✓</span>
+        <span>{{feature1}}</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">✓</span>
+        <span>{{feature2}}</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">✓</span>
+        <span>{{feature3}}</span>
+      </div>
+    </div>
+
+    <div class="cta">{{cta}} →</div>
+  </div>
+</body>
+</html>

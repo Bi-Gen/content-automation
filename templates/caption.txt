@@ -1,0 +1,10 @@
+{{hook}}
+
+{{body}}
+
+{{results}}
+
+{{cta_text}}
+
+━━━━━━━━━━━━━━━━━━━━
+{{hashtags}}

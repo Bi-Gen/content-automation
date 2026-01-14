@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1080px;
+      height: 1080px;
+      background: #111827;
+      font-family: "Space Grotesk", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .geo-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .geo-shape {
+      position: absolute;
+      border: 3px solid #10b981;
+      opacity: 0.35;
+    }
+    .geo-shape.filled {
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .geo-shape.circle { border-radius: 50%; }
+    .geo-shape.s1 { width: 500px; height: 500px; top: -150px; right: -120px; opacity: 0.4; }
+    .geo-shape.s2 { width: 350px; height: 350px; bottom: -80px; left: -100px; border-radius: 50%; }
+    .geo-shape.s3 { width: 200px; height: 200px; top: 35%; left: -50px; transform: rotate(45deg); }
+    .geo-shape.s4 { width: 180px; height: 180px; bottom: 25%; right: 8%; border-radius: 50%; opacity: 0.5; }
+    .geo-shape.s5 { width: 100px; height: 100px; top: 12%; left: 18%; transform: rotate(30deg); }
+    .geo-shape.s6 { width: 280px; height: 280px; top: 8%; right: 20%; border-radius: 50%; }
+    .geo-shape.s7 { width: 140px; height: 140px; bottom: 40%; left: 12%; transform: rotate(60deg); opacity: 0.45; }
+    .geo-shape.s8 { width: 60px; height: 60px; top: 60%; right: 25%; transform: rotate(15deg); opacity: 0.5; }
+    .gradient-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 20% 10%, rgba(16, 185, 129, 0.25) 0%, transparent 55%),
+                  radial-gradient(ellipse at 80% 90%, rgba(16, 185, 129, 0.2) 0%, transparent 55%),
+                  radial-gradient(ellipse at 50% 50%, rgba(16, 185, 129, 0.05) 0%, transparent 70%);
+    }
+    .content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .title {
+      color: #FFFFFF;
+      font-size: 76px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.15;
+      max-width: 920px;
+      text-shadow: 0 0 60px rgba(16, 185, 129, 0.5), 0 4px 20px rgba(0,0,0,0.5);
+      letter-spacing: -2px;
+    }
+    .subtitle {
+      color: #10b981;
+      font-size: 30px;
+      font-family: "Inter", sans-serif;
+      font-weight: 500;
+      margin-top: 45px;
+      text-align: center;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      text-shadow: 0 0 30px rgba(16, 185, 129, 0.6);
+    }
+    .logo {
+      position: absolute;
+      bottom: 50px;
+      right: 50px;
+      color: #FFFFFF;
+      font-size: 26px;
+      font-weight: 700;
+      opacity: 0.9;
+      z-index: 10;
+      text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+    }
+    .accent-line {
+      width: 100px;
+      height: 5px;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      margin-bottom: 45px;
+      border-radius: 3px;
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="geo-bg">
+    <div class="geo-shape filled s1"></div>
+    <div class="geo-shape circle s2"></div>
+    <div class="geo-shape filled s3"></div>
+    <div class="geo-shape circle filled s4"></div>
+    <div class="geo-shape s5"></div>
+    <div class="geo-shape circle s6"></div>
+    <div class="geo-shape filled s7"></div>
+    <div class="geo-shape s8"></div>
+  </div>
+  <div class="gradient-overlay"></div>
+  <div class="content">
+    <div class="accent-line"></div>
+    <div class="title">{{title}}</div>
+    <div class="subtitle">{{subtitle}}</div>
+  </div>
+  <div class="logo">fitnest.it</div>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1080px;
+      height: 1920px;
+      background: #0A0A0A;
+      font-family: "Space Grotesk", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Geometric background */
+    .geo-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .geo-shape {
+      position: absolute;
+      border: 3px solid #6366F1;
+      opacity: 0.35;
+    }
+    .geo-shape.filled { background: rgba(99, 102, 241, 0.08); }
+    .geo-shape.circle { border-radius: 50%; }
+    .geo-shape.s1 { width: 500px; height: 500px; top: -150px; right: -120px; opacity: 0.4; }
+    .geo-shape.s2 { width: 350px; height: 350px; bottom: 200px; left: -100px; border-radius: 50%; }
+    .geo-shape.s3 { width: 200px; height: 200px; top: 25%; left: -50px; transform: rotate(45deg); }
+    .geo-shape.s4 { width: 280px; height: 280px; bottom: 15%; right: -80px; border-radius: 50%; opacity: 0.5; }
+
+    .gradient-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.25) 0%, transparent 55%),
+                  radial-gradient(ellipse at 80% 80%, rgba(99, 102, 241, 0.2) 0%, transparent 55%);
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* Logo BI.Gen */
+    .brand-logo {
+      font-size: 48px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 80px;
+      opacity: 0;
+      animation: fadeInDown 0.8s ease forwards;
+      animation-delay: 0.2s;
+    }
+    .brand-logo .dot { color: #6366F1; }
+
+    /* Badge */
+    .badge {
+      background: rgba(99, 102, 241, 0.15);
+      border: 2px solid rgba(99, 102, 241, 0.4);
+      color: #6366F1;
+      font-size: 24px;
+      font-weight: 600;
+      padding: 14px 35px;
+      border-radius: 50px;
+      margin-bottom: 40px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeInUp 0.6s ease forwards;
+      animation-delay: 0.6s;
+    }
+
+    /* Titolo */
+    .service-title {
+      color: #FFFFFF;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 50px;
+      text-shadow: 0 0 50px rgba(99, 102, 241, 0.4);
+      letter-spacing: -1px;
+      max-width: 900px;
+      opacity: 0;
+      animation: fadeInUp 0.6s ease forwards;
+      animation-delay: 1s;
+    }
+
+    /* Prezzo */
+    .price-container {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      margin-bottom: 60px;
+      opacity: 0;
+      animation: fadeInUp 0.6s ease forwards;
+      animation-delay: 1.4s;
+    }
+    .price-from {
+      color: #A0A0A0;
+      font-size: 32px;
+      font-weight: 500;
+      margin-right: 20px;
+    }
+    .price {
+      color: #6366F1;
+      font-size: 140px;
+      font-weight: 700;
+      line-height: 1;
+      text-shadow: 0 0 60px rgba(99, 102, 241, 0.6);
+      letter-spacing: -3px;
+    }
+    .price-currency {
+      color: #6366F1;
+      font-size: 60px;
+      font-weight: 600;
+      margin-left: 5px;
+      align-self: flex-start;
+      margin-top: 20px;
+    }
+
+    /* Features */
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 70px;
+    }
+    .feature {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      color: #E0E0E0;
+      font-size: 32px;
+      font-family: "Inter", sans-serif;
+      font-weight: 500;
+      opacity: 0;
+    }
+    .feature:nth-child(1) { animation: fadeInLeft 0.5s ease forwards; animation-delay: 1.8s; }
+    .feature:nth-child(2) { animation: fadeInLeft 0.5s ease forwards; animation-delay: 2.1s; }
+    .feature:nth-child(3) { animation: fadeInLeft 0.5s ease forwards; animation-delay: 2.4s; }
+    .feature-icon {
+      color: #22C55E;
+      font-size: 32px;
+    }
+
+    /* CTA */
+    .cta-button {
+      background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+      color: #FFFFFF;
+      font-size: 34px;
+      font-weight: 700;
+      padding: 28px 60px;
+      border-radius: 16px;
+      box-shadow: 0 15px 50px rgba(99, 102, 241, 0.5);
+      letter-spacing: 1px;
+      opacity: 0;
+      animation: scaleIn 0.5s ease forwards;
+      animation-delay: 2.8s;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="geo-bg">
+    <div class="geo-shape filled s1"></div>
+    <div class="geo-shape circle s2"></div>
+    <div class="geo-shape filled s3"></div>
+    <div class="geo-shape circle s4"></div>
+  </div>
+  <div class="gradient-overlay"></div>
+  <div class="content">
+    <div class="brand-logo">BI<span class="dot">.</span>Gen</div>
+    <div class="badge">NUOVO SERVIZIO</div>
+    <div class="service-title">Sito Web Professionale</div>
+    <div class="price-container">
+      <span class="price-from">a partire da</span>
+      <span class="price" id="price">0</span>
+      <span class="price-currency">€</span>
+    </div>
+    <div class="features">
+      <div class="feature"><span class="feature-icon">✓</span> 3 pagine incluse</div>
+      <div class="feature"><span class="feature-icon">✓</span> Design moderno e responsive</div>
+      <div class="feature"><span class="feature-icon">✓</span> Ottimizzazione SEO base</div>
+    </div>
+    <div class="cta-button">Scrivimi in DM</div>
+  </div>
+
+  <script>
+    // Counter animation for price
+    setTimeout(() => {
+      const priceEl = document.getElementById('price');
+      const target = 349;
+      const duration = 1500;
+      const start = performance.now();
+
+      function animate(currentTime) {
+        const elapsed = currentTime - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(easeOut * target);
+        priceEl.textContent = current;
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          priceEl.textContent = target;
+        }
+      }
+      requestAnimationFrame(animate);
+    }, 1400);
+  </script>
+</body>
+</html>

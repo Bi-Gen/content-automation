@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1920px;
+      background: #0a0a0a;
+      font-family: 'Inter', sans-serif;
+      color: white;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bg-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: #6366f1;
+      border-radius: 50%;
+      filter: blur(150px);
+      opacity: 0.15;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px;
+      text-align: center;
+    }
+
+    /* DATA FLOW PIPELINE */
+    .pipeline-scene {
+      position: relative;
+      width: 500px;
+      height: 380px;
+      margin-bottom: 60px;
+    }
+
+    /* Pipeline nodes */
+    .pipe-node {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      background: #111;
+      border: 2px solid #262626;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.3s ease;
+    }
+
+    .pipe-node.active {
+      border-color: #6366f1;
+      box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+    }
+
+    .pipe-node svg {
+      width: 32px;
+      height: 32px;
+      stroke: #6366f1;
+      stroke-width: 2;
+      fill: none;
+      margin-bottom: 6px;
+    }
+
+    .pipe-node span {
+      font-size: 11px;
+      color: #737373;
+      font-weight: 600;
+    }
+
+    /* Node positions - vertical flow */
+    .node-input { top: 0; left: 205px; animation: nodeIn 0.5s ease 0.3s forwards; }
+    .node-trigger { top: 120px; left: 70px; animation: nodeIn 0.5s ease 0.6s forwards; }
+    .node-process { top: 120px; left: 205px; animation: nodeIn 0.5s ease 0.9s forwards; }
+    .node-ai { top: 120px; left: 340px; animation: nodeIn 0.5s ease 1.2s forwards; }
+    .node-output { top: 260px; left: 205px; animation: nodeIn 0.5s ease 1.5s forwards; }
+
+    @keyframes nodeIn {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Connection pipes */
+    .pipe-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .pipe-line {
+      stroke: #262626;
+      stroke-width: 4;
+      fill: none;
+      stroke-linecap: round;
+    }
+
+    .pipe-flow {
+      stroke: #6366f1;
+      stroke-width: 4;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 300;
+      stroke-dashoffset: 300;
+    }
+
+    .flow-1 { animation: flowPipe 1s ease 0.8s forwards; }
+    .flow-2 { animation: flowPipe 1s ease 1.1s forwards; }
+    .flow-3 { animation: flowPipe 1s ease 1.4s forwards; }
+    .flow-4 { animation: flowPipe 1s ease 1.7s forwards; }
+    .flow-5 { animation: flowPipe 1s ease 2s forwards; }
+
+    @keyframes flowPipe {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Data packets flowing through pipes */
+    .data-packet {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: linear-gradient(135deg, #10b981, #34d399);
+      border-radius: 4px;
+      opacity: 0;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
+    }
+
+    .packet-1 {
+      animation: packet1 2.5s ease 2s infinite;
+    }
+    .packet-2 {
+      animation: packet2 2.5s ease 2.3s infinite;
+    }
+    .packet-3 {
+      animation: packet3 2.5s ease 2.6s infinite;
+    }
+
+    @keyframes packet1 {
+      0% { top: 90px; left: 250px; opacity: 0; transform: scale(0.5); }
+      5% { opacity: 1; transform: scale(1); }
+      20% { top: 140px; left: 160px; }
+      40% { top: 165px; left: 205px; }
+      60% { top: 165px; left: 295px; }
+      80% { top: 165px; left: 340px; }
+      95% { opacity: 1; }
+      100% { top: 260px; left: 250px; opacity: 0; transform: scale(0.5); }
+    }
+
+    @keyframes packet2 {
+      0% { top: 90px; left: 250px; opacity: 0; transform: scale(0.5); }
+      5% { opacity: 1; transform: scale(1); }
+      30% { top: 165px; left: 250px; }
+      95% { opacity: 1; }
+      100% { top: 260px; left: 250px; opacity: 0; transform: scale(0.5); }
+    }
+
+    @keyframes packet3 {
+      0% { top: 90px; left: 250px; opacity: 0; transform: scale(0.5); }
+      5% { opacity: 1; transform: scale(1); }
+      25% { top: 165px; left: 295px; }
+      50% { top: 165px; left: 385px; }
+      75% { top: 165px; left: 295px; }
+      95% { opacity: 1; }
+      100% { top: 260px; left: 250px; opacity: 0; transform: scale(0.5); }
+    }
+
+    /* Status indicators */
+    .status-dot {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #10b981;
+      border-radius: 50%;
+      top: -6px;
+      right: -6px;
+      opacity: 0;
+      animation: statusAppear 0.3s ease forwards;
+    }
+
+    .node-input .status-dot { animation-delay: 0.8s; }
+    .node-trigger .status-dot { animation-delay: 1.1s; }
+    .node-process .status-dot { animation-delay: 1.4s; }
+    .node-ai .status-dot { animation-delay: 1.7s; }
+    .node-output .status-dot { animation-delay: 2s; }
+
+    @keyframes statusAppear {
+      to { opacity: 1; }
+    }
+
+    /* Processing counter */
+    .counter-box {
+      position: absolute;
+      bottom: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+      animation: fadeIn 0.5s ease 2.5s forwards;
+    }
+
+    .counter-item {
+      text-align: center;
+    }
+
+    .counter-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: #6366f1;
+    }
+
+    .counter-label {
+      font-size: 10px;
+      color: #525252;
+      text-transform: uppercase;
+    }
+
+    .counter-divider {
+      width: 1px;
+      height: 30px;
+      background: #262626;
+    }
+
+    /* Animated counter */
+    .counter-value.animated::after {
+      animation: countUp 3s ease 2.5s forwards;
+    }
+
+    @keyframes countUp {
+      0% { content: '0'; }
+      20% { content: '247'; }
+      40% { content: '1.2k'; }
+      60% { content: '3.8k'; }
+      80% { content: '12k'; }
+      100% { content: '24.5k'; }
+    }
+
+    /* Text content */
+    .badge {
+      display: inline-block;
+      padding: 12px 28px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.5);
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #6366f1;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeIn 0.6s ease 3s forwards;
+    }
+
+    .title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: slideUp 0.8s ease 3.2s forwards;
+    }
+
+    .subtitle {
+      font-size: 1.8rem;
+      color: #818cf8;
+      margin-bottom: 50px;
+      opacity: 0;
+      animation: slideUp 0.8s ease 3.4s forwards;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 50px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.3rem;
+      color: #d4d4d4;
+      opacity: 0;
+    }
+
+    .feature:nth-child(1) { animation: slideIn 0.5s ease 3.6s forwards; }
+    .feature:nth-child(2) { animation: slideIn 0.5s ease 3.8s forwards; }
+    .feature:nth-child(3) { animation: slideIn 0.5s ease 4s forwards; }
+
+    .feature-icon {
+      width: 28px;
+      height: 28px;
+      background: #6366f1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 40px;
+      background: #6366f1;
+      border-radius: 14px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      opacity: 0;
+      animation: fadeIn 0.6s ease 4.2s forwards, pulse-cta 2s ease 4.8s infinite;
+    }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes pulse-cta {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .logo {
+      position: absolute;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      animation: fadeIn 0.8s ease 0.2s forwards;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .logo-text {
+      font-size: 3rem;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -1px;
+    }
+
+    .logo-dot {
+      width: 14px;
+      height: 14px;
+      background: #6366f1;
+      border-radius: 50%;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <div class="logo">
+    <span class="logo-text">BI</span>
+    <span class="logo-dot"></span>
+    <span class="logo-text">Gen</span>
+  </div>
+
+  <div class="container">
+    <!-- Data Flow Pipeline Animation -->
+    <div class="pipeline-scene">
+      <!-- Connection SVG -->
+      <svg class="pipe-svg" viewBox="0 0 500 380">
+        <!-- Background pipes -->
+        <path class="pipe-line" d="M 250 90 L 250 120 L 115 120 L 115 120" />
+        <path class="pipe-line" d="M 250 90 L 250 120" />
+        <path class="pipe-line" d="M 250 90 L 250 120 L 385 120 L 385 120" />
+        <path class="pipe-line" d="M 115 210 L 115 240 L 250 240 L 250 260" />
+        <path class="pipe-line" d="M 250 210 L 250 260" />
+        <path class="pipe-line" d="M 385 210 L 385 240 L 250 240 L 250 260" />
+
+        <!-- Animated flow pipes -->
+        <path class="pipe-flow flow-1" d="M 250 90 L 250 120" />
+        <path class="pipe-flow flow-2" d="M 250 120 L 115 120" />
+        <path class="pipe-flow flow-3" d="M 250 120 L 385 120" />
+        <path class="pipe-flow flow-4" d="M 250 210 L 250 260" />
+        <path class="pipe-flow flow-5" d="M 115 210 L 115 240 L 250 240" />
+      </svg>
+
+      <!-- Nodes -->
+      <div class="pipe-node node-input">
+        <div class="status-dot"></div>
+        <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z M8 8v8 M12 8v8 M16 8v8"/></svg>
+        <span>Input</span>
+      </div>
+
+      <div class="pipe-node node-trigger">
+        <div class="status-dot"></div>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2 2"/></svg>
+        <span>Trigger</span>
+      </div>
+
+      <div class="pipe-node node-process">
+        <div class="status-dot"></div>
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <span>Process</span>
+      </div>
+
+      <div class="pipe-node node-ai">
+        <div class="status-dot"></div>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2M7 7l1.5 1.5M15.5 15.5L17 17M7 17l1.5-1.5M15.5 8.5L17 7"/></svg>
+        <span>AI</span>
+      </div>
+
+      <div class="pipe-node node-output">
+        <div class="status-dot"></div>
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span>Output</span>
+      </div>
+
+      <!-- Data packets -->
+      <div class="data-packet packet-1"></div>
+      <div class="data-packet packet-2"></div>
+      <div class="data-packet packet-3"></div>
+
+      <!-- Counter box -->
+      <div class="counter-box">
+        <div class="counter-item">
+          <div class="counter-value">24.5k</div>
+          <div class="counter-label">Processi</div>
+        </div>
+        <div class="counter-divider"></div>
+        <div class="counter-item">
+          <div class="counter-value">99.9%</div>
+          <div class="counter-label">Uptime</div>
+        </div>
+        <div class="counter-divider"></div>
+        <div class="counter-item">
+          <div class="counter-value">&lt;1s</div>
+          <div class="counter-label">Latenza</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="badge">{{badge}}</div>
+    <h1 class="title">{{title}}</h1>
+    <p class="subtitle">{{priceText}}</p>
+
+    <div class="features">
+      <div class="feature">
+        <span class="feature-icon">✓</span>
+        <span>{{feature1}}</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">✓</span>
+        <span>{{feature2}}</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">✓</span>
+        <span>{{feature3}}</span>
+      </div>
+    </div>
+
+    <div class="cta">{{cta}} →</div>
+  </div>
+</body>
+</html>

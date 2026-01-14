@@ -1,0 +1,20 @@
+{
+  "lastRotation": "2026-01-12T10:01:37.791Z",
+  "currentPalette": "amber",
+  "currentVideoEffect": "corner-accents",
+  "currentSlideLayout": "centered",
+  "videoStyles": [
+    "video-promo-v2.html",
+    "video-style-minimal.html",
+    "video-style-bold.html",
+    "video-style-neon.html",
+    "video-style-auto.html"
+  ],
+  "slideStyles": [
+    "promo-service.html",
+    "slide-style-gradient.html",
+    "slide-style-minimal.html",
+    "slide-style-bold.html",
+    "slide-style-auto.html"
+  ]
+}

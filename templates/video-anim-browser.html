@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1920px;
+      background: #0a0a0a;
+      font-family: 'Inter', sans-serif;
+      color: white;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bg-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: #6366f1;
+      border-radius: 50%;
+      filter: blur(150px);
+      opacity: 0.15;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px;
+      text-align: center;
+    }
+
+    /* ANIMAZIONE BROWSER CON CURSORE */
+    .browser-scene {
+      position: relative;
+      width: 460px;
+      height: 320px;
+      margin-bottom: 50px;
+    }
+
+    .browser {
+      width: 100%;
+      height: 100%;
+      background: #111;
+      border: 1px solid #262626;
+      border-radius: 16px;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(0.9);
+      animation: browserAppear 0.8s ease 0.3s forwards;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    @keyframes browserAppear {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .browser-bar {
+      height: 40px;
+      background: #1a1a1a;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 8px;
+      border-bottom: 1px solid #262626;
+    }
+
+    .browser-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .browser-url {
+      flex: 1;
+      margin-left: 20px;
+      height: 24px;
+      background: #262626;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      font-size: 0.7rem;
+      color: #737373;
+    }
+
+    .browser-content {
+      padding: 20px;
+      position: relative;
+      height: calc(100% - 40px);
+    }
+
+    /* Elementi della pagina che si costruiscono */
+    .page-element {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .page-nav {
+      height: 16px;
+      background: #262626;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      animation: buildElement 0.5s ease 0.8s forwards;
+    }
+
+    .page-hero {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-title {
+      height: 20px;
+      background: #6366f1;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      width: 80%;
+      animation: buildElement 0.5s ease 1s forwards;
+    }
+
+    .hero-subtitle {
+      height: 12px;
+      background: #374151;
+      border-radius: 3px;
+      margin-bottom: 6px;
+      animation: buildElement 0.5s ease 1.2s forwards;
+    }
+
+    .hero-subtitle:last-child {
+      width: 60%;
+      animation: buildElement 0.5s ease 1.4s forwards;
+    }
+
+    .hero-btn {
+      width: 80px;
+      height: 28px;
+      background: #6366f1;
+      border-radius: 6px;
+      margin-top: 14px;
+      animation: buildElement 0.5s ease 1.6s forwards;
+    }
+
+    .hero-image {
+      width: 140px;
+      height: 100px;
+      background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
+      border-radius: 8px;
+      animation: buildElement 0.5s ease 1.8s forwards;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image svg {
+      width: 40px;
+      height: 40px;
+      stroke: #6366f1;
+      opacity: 0.5;
+    }
+
+    .page-cards {
+      display: flex;
+      gap: 12px;
+    }
+
+    .page-card {
+      flex: 1;
+      height: 60px;
+      background: #1f2937;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .page-card:nth-child(1) { animation: buildElement 0.5s ease 2s forwards; }
+    .page-card:nth-child(2) { animation: buildElement 0.5s ease 2.2s forwards; }
+    .page-card:nth-child(3) { animation: buildElement 0.5s ease 2.4s forwards; }
+
+    .card-icon {
+      width: 20px;
+      height: 20px;
+      background: #6366f1;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .card-line {
+      height: 8px;
+      background: #374151;
+      border-radius: 3px;
+      width: 70%;
+    }
+
+    @keyframes buildElement {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cursore animato */
+    .cursor {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      z-index: 100;
+      opacity: 0;
+      animation: cursorMove 4s ease 2.6s forwards;
+    }
+
+    .cursor svg {
+      width: 100%;
+      height: 100%;
+      fill: white;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    }
+
+    @keyframes cursorMove {
+      0% {
+        opacity: 0;
+        top: 200px;
+        left: 400px;
+      }
+      10% {
+        opacity: 1;
+        top: 200px;
+        left: 400px;
+      }
+      30% {
+        top: 135px;
+        left: 100px;
+      }
+      40% {
+        top: 135px;
+        left: 100px;
+        transform: scale(1);
+      }
+      45% {
+        transform: scale(0.8);
+      }
+      50% {
+        transform: scale(1);
+      }
+      100% {
+        opacity: 1;
+        top: 135px;
+        left: 100px;
+      }
+    }
+
+    /* Click effect */
+    .click-ring {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border: 2px solid #6366f1;
+      border-radius: 50%;
+      top: 130px;
+      left: 95px;
+      opacity: 0;
+      animation: clickRing 0.6s ease 3.4s forwards;
+    }
+
+    @keyframes clickRing {
+      0% { transform: scale(0.5); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    /* Success checkmark */
+    .success-badge {
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      background: #10b981;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: popSuccess 0.5s ease 3.8s forwards;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    }
+
+    .success-badge svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    @keyframes popSuccess {
+      0% { transform: translateX(-50%) scale(0); }
+      50% { transform: translateX(-50%) scale(1.1); }
+      100% { transform: translateX(-50%) scale(1); }
+    }
+
+    /* Testo */
+    .badge {
+      display: inline-block;
+      padding: 12px 28px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.5);
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #6366f1;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeIn 0.6s ease 4s forwards;
+    }
+
+    .title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: slideUp 0.8s ease 4.2s forwards;
+    }
+
+    .subtitle {
+      font-size: 1.8rem;
+      color: #818cf8;
+      margin-bottom: 50px;
+      opacity: 0;
+      animation: slideUp 0.8s ease 4.4s forwards;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 50px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.3rem;
+      color: #d4d4d4;
+      opacity: 0;
+    }
+
+    .feature:nth-child(1) { animation: slideIn 0.5s ease 4.6s forwards; }
+    .feature:nth-child(2) { animation: slideIn 0.5s ease 4.8s forwards; }
+    .feature:nth-child(3) { animation: slideIn 0.5s ease 5s forwards; }
+
+    .feature-icon {
+      width: 28px;
+      height: 28px;
+      background: #6366f1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 40px;
+      background: #6366f1;
+      border-radius: 14px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      opacity: 0;
+      animation: fadeIn 0.6s ease 5.2s forwards, pulse-cta 2s ease 5.8s infinite;
+    }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes pulse-cta {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .logo {
+      position: absolute;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      animation: fadeIn 0.8s ease 0.2s forwards;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .logo-text {
+      font-size: 3rem;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -1px;
+    }
+
+    .logo-dot {
+      width: 14px;
+      height: 14px;
+      background: #6366f1;
+      border-radius: 50%;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <div class="logo">
+    <span class="logo-text">BI</span>
+    <span class="logo-dot"></span>
+    <span class="logo-text">Gen</span>
+  </div>
+
+  <div class="container">
+    <!-- Animazione Browser -->
+    <div class="browser-scene">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="browser-dot dot-red"></div>
+          <div class="browser-dot dot-yellow"></div>
+          <div class="browser-dot dot-green"></div>
+          <div class="browser-url">tuosito.it</div>
+        </div>
+        <div class="browser-content">
+          <div class="page-element page-nav"></div>
+          <div class="page-hero">
+            <div class="hero-text">
+              <div class="page-element hero-title"></div>
+              <div class="page-element hero-subtitle"></div>
+              <div class="page-element hero-subtitle"></div>
+              <div class="page-element hero-btn"></div>
+            </div>
+            <div class="page-element hero-image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <path d="M21 15l-5-5L5 21"/>
+              </svg>
+            </div>
+          </div>
+          <div class="page-cards">
+            <div class="page-element page-card">
+              <div class="card-icon"></div>
+              <div class="card-line"></div>
+            </div>
+            <div class="page-element page-card">
+              <div class="card-icon"></div>
+              <div class="card-line"></div>
+            </div>
+            <div class="page-element page-card">
+              <div class="card-icon"></div>
+              <div class="card-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cursore -->
+      <div class="cursor">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 4l16 8-7 2-2 7z"/>
+        </svg>
+      </div>
+
+      <!-- Click ring -->
+      <div class="click-ring"></div>
+
+      <!-- Success badge -->
+      <div class="success-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Sito Online!
+      </div>
+    </div>
+
+    <div class="badge">{{badge}}</div>
+    <h1 class="title">{{title}}</h1>
+    <p class="subtitle">{{priceText}}</p>
+
+    <div class="features">
+      <div class="feature">
+        <span class="feature-icon">✓</span>
+        <span>{{feature1}}</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">✓</span>
+        <span>{{feature2}}</span>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">✓</span>
+        <span>{{feature3}}</span>
+      </div>
+    </div>
+
+    <div class="cta">{{cta}} →</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1080px;
+      height: 1080px;
+      background: #0A0A0A;
+      font-family: "Inter", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 96px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Geometric background */
+    .geo-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .geo-shape {
+      position: absolute;
+      border: 3px solid #6366F1;
+      opacity: 0.25;
+    }
+    .geo-shape.filled { background: rgba(99, 102, 241, 0.06); }
+    .geo-shape.circle { border-radius: 50%; }
+    .geo-shape.s1 { width: 400px; height: 400px; top: -100px; right: -80px; opacity: 0.3; }
+    .geo-shape.s2 { width: 300px; height: 300px; bottom: -60px; left: -80px; border-radius: 50%; }
+    .geo-shape.s3 { width: 150px; height: 150px; top: 40%; left: -40px; transform: rotate(45deg); }
+
+    .gradient-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 20% 10%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                  radial-gradient(ellipse at 80% 90%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+    }
+
+    .title {
+      color: #FFFFFF;
+      font-size: 52px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      margin-bottom: 60px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .title-bar {
+      width: 60px;
+      height: 5px;
+      background: linear-gradient(90deg, #6366F1, #8B5CF6);
+      border-radius: 3px;
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+    }
+    .bullets {
+      list-style: none;
+    }
+    .bullets li {
+      color: #FFFFFF;
+      font-size: 36px;
+      font-weight: 400;
+      padding: 28px 0;
+      padding-left: 70px;
+      position: relative;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .bullets li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #22C55E;
+      font-size: 36px;
+      font-weight: 700;
+    }
+    .logo {
+      position: absolute;
+      bottom: 50px;
+      right: 50px;
+      color: #FFFFFF;
+      font-size: 26px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      opacity: 0.9;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div class="geo-bg">
+    <div class="geo-shape filled s1"></div>
+    <div class="geo-shape circle s2"></div>
+    <div class="geo-shape filled s3"></div>
+  </div>
+  <div class="gradient-overlay"></div>
+  <div class="content">
+    <div class="title"><span class="title-bar"></span>{{title}}</div>
+    <ul class="bullets">
+      <li>{{bullet1}}</li>
+      <li>{{bullet2}}</li>
+      <li>{{bullet3}}</li>
+    </ul>
+  </div>
+  <div class="logo">bi-gen.it</div>
+</body>
+</html>

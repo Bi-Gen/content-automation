@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1080px;
+      height: 1080px;
+      background: #0A0A0A;
+      font-family: "Space Grotesk", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background number - watermark style */
+    .bg-number {
+      position: absolute;
+      font-size: 500px;
+      font-weight: 800;
+      color: rgba(99, 102, 241, 0.05);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      line-height: 1;
+    }
+
+    /* Accent line */
+    .accent-line {
+      position: absolute;
+      left: 80px;
+      top: 80px;
+      bottom: 80px;
+      width: 4px;
+      background: linear-gradient(180deg, #6366F1 0%, transparent 100%);
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* Step number - prominent */
+    .step-num {
+      font-size: 120px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 30px;
+      line-height: 1;
+    }
+
+    /* Title */
+    .title {
+      color: #FFFFFF;
+      font-size: 64px;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+
+    /* Description */
+    .description {
+      color: #A0A0A0;
+      font-size: 28px;
+      line-height: 1.6;
+      max-width: 700px;
+    }
+
+    /* Progress bar */
+    .progress {
+      position: absolute;
+      bottom: 80px;
+      left: 80px;
+      right: 80px;
+      height: 4px;
+      background: #1a1a1a;
+      border-radius: 2px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6366F1, #8B5CF6);
+      border-radius: 2px;
+      width: {{progress}}%;
+    }
+
+    /* Step indicator */
+    .step-indicator {
+      position: absolute;
+      bottom: 100px;
+      right: 80px;
+      color: #606060;
+      font-size: 18px;
+    }
+    .step-indicator span { color: #6366F1; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="bg-number">{{num}}</div>
+  <div class="accent-line"></div>
+
+  <div class="content">
+    <div class="step-num">{{num}}</div>
+    <div class="title">{{title}}</div>
+    <div class="description">{{description}}</div>
+  </div>
+
+  <div class="progress">
+    <div class="progress-fill"></div>
+  </div>
+  <div class="step-indicator"><span>{{current}}</span>/{{total}}</div>
+</body>
+</html>

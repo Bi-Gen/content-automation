@@ -1,0 +1,121 @@
+const { chromium } = require("playwright");
+const fs = require("fs");
+const path = require("path");
+const FormData = require("form-data");
+const fetch = require("node-fetch");
+
+const TEMPLATES_DIR = path.join(__dirname, "templates");
+const OUTPUT_DIR = path.join(__dirname, "output");
+
+const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
+
+const steps = [
+  {
+    number: "01",
+    title: "Ascolto",
+    description: "Capisco il tuo business, i tuoi obiettivi e le sfide che affronti ogni giorno.",
+    dot1: "active", dot2: "", dot3: "", dot4: ""
+  },
+  {
+    number: "02",
+    title: "Analizzo",
+    description: "Mappo i tuoi processi e identifico dove l'automazione può fare la differenza.",
+    dot1: "", dot2: "active", dot3: "", dot4: ""
+  },
+  {
+    number: "03",
+    title: "Costruisco",
+    description: "Sviluppo la soluzione su misura, con feedback continuo ad ogni step.",
+    dot1: "", dot2: "", dot3: "active", dot4: ""
+  },
+  {
+    number: "04",
+    title: "Ottimizzo",
+    description: "Monitoro i risultati e miglioro continuamente per massimizzare il valore.",
+    dot1: "", dot2: "", dot3: "", dot4: "active"
+  }
+];
+
+async function generateSlide(data, outputPath) {
+  const templatePath = path.join(TEMPLATES_DIR, "process-step.html");
+  let html = fs.readFileSync(templatePath, "utf8");
+
+  html = html.replace(/\{\{number\}\}/g, data.number);
+  html = html.replace(/\{\{title\}\}/g, data.title);
+  html = html.replace(/\{\{description\}\}/g, data.description);
+  html = html.replace(/\{\{dot1\}\}/g, data.dot1);
+  html = html.replace(/\{\{dot2\}\}/g, data.dot2);
+  html = html.replace(/\{\{dot3\}\}/g, data.dot3);
+  html = html.replace(/\{\{dot4\}\}/g, data.dot4);
+
+  const browser = await chromium.launch({ headless: true });
+  const page = await browser.newPage();
+  await page.setViewportSize({ width: 1080, height: 1080 });
+  await page.setContent(html, { waitUntil: "networkidle" });
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: outputPath, type: "png" });
+  await browser.close();
+
+  return outputPath;
+}
+
+async function sendCarouselToTelegram(imagePaths, caption) {
+  const form = new FormData();
+  form.append("chat_id", TELEGRAM_CHAT_ID);
+
+  const media = imagePaths.map((p, i) => ({
+    type: "photo",
+    media: "attach://photo" + i
+  }));
+  form.append("media", JSON.stringify(media));
+
+  imagePaths.forEach((p, i) => {
+    form.append("photo" + i, fs.createReadStream(p));
+  });
+
+  await fetch("https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendMediaGroup", {
+    method: "POST",
+    body: form
+  });
+
+  await fetch("https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendMessage", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      chat_id: TELEGRAM_CHAT_ID,
+      text: caption
+    })
+  });
+
+  console.log("Sent to Telegram!");
+}
+
+async function main() {
+  const carouselId = "process-" + Date.now();
+  const outputDir = path.join(OUTPUT_DIR, carouselId);
+  fs.mkdirSync(outputDir, { recursive: true });
+
+  const outputs = [];
+  for (let i = 0; i < steps.length; i++) {
+    const outputPath = path.join(outputDir, (i + 1) + "_step.png");
+    await generateSlide(steps[i], outputPath);
+    outputs.push(outputPath);
+    console.log("Generated:", outputPath);
+  }
+
+  const caption = "🎯 Come lavoro: il mio metodo in 4 step\n\n" +
+    "01. ASCOLTO - Capisco il tuo business\n" +
+    "02. ANALIZZO - Mappo i processi\n" +
+    "03. COSTRUISCO - Sviluppo la soluzione\n" +
+    "04. OTTIMIZZO - Miglioro nel tempo\n\n" +
+    "Ogni progetto parte dalle tue esigenze reali.\n" +
+    "Non vendo tecnologia, risolvo problemi. 💡\n\n" +
+    "👉 Scrivimi in DM per una consulenza gratuita\n\n" +
+    "#automazione #AI #business #metodo #consulenza #PMI";
+
+  await sendCarouselToTelegram(outputs, caption);
+  console.log("Done!");
+}
+
+main();
